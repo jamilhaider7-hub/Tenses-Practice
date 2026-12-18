@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenses Fun Lab</title>
+<meta name="claude:search" content="A colourful interactive practice game for grade 5 learners of English. It teaches what a verb is, regular and irregular past forms, a verb forms chart, and all 12 tenses with positive, negative and question exercises. Kids type answers, tap words to build sentences and earn stars. Similar to a grammar worksheet or quiz app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff6df;--card:#fff;--ink:#2b2d42;--mut:#6b7280;--line:#eadfc2;--blue:#1f78d8;--blueL:#dcedff;--org:#d9620a;--orgL:#ffe8cf;--grn:#14935a;--grnL:#d7f6e6;--pur:#7c4de8;--purL:#ebe3ff;--red:#e0405f;--redL:#ffe0e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a2f;--card:#2a2645;--ink:#f6f3ff;--mut:#b9b3d8;--line:#3d3860;--blueL:#1c3a5e;--orgL:#4a2f17;--grnL:#154431;--purL:#35296a;--redL:#582033}}
+:root[data-theme="dark"]{--bg:#1d1a2f;--card:#2a2645;--ink:#f6f3ff;--mut:#b9b3d8;--line:#3d3860;--blueL:#1c3a5e;--orgL:#4a2f17;--grnL:#154431;--purL:#35296a;--redL:#582033}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;font-family:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(circle at 0 0,rgba(255,196,0,.28),transparent 38%),radial-gradient(circle at 100% 8%,rgba(31,120,216,.2),transparent 40%),radial-gradient(circle at 50% 100%,rgba(255,93,143,.16),transparent 45%);min-height:100vh;font-size:17px}
+.wrap{max-width:920px;margin:0 auto;padding:16px 14px 40px}
+.c-p{--c:var(--blue);--cl:var(--blueL)}.c-a{--c:var(--org);--cl:var(--orgL)}.c-f{--c:var(--grn);--cl:var(--grnL)}.c-v{--c:var(--pur);--cl:var(--purL)}
+.hero{background:linear-gradient(120deg,#ff8a1f,#ff5d8f 55%,#7c4de8);color:#fff;border-radius:28px;padding:24px 22px;margin-bottom:6px;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,6vw,42px);line-height:1.1}.hero p{margin:0 0 12px;font-size:18px;max-width:560px}
+.pill{display:inline-block;background:rgba(255,255,255,.9);color:#2b2d42;border-radius:99px;padding:4px 14px;font-weight:700}
+h2{font-size:24px;margin:26px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--c,var(--line));border-radius:22px;padding:14px;cursor:pointer;box-shadow:0 5px 0 var(--c,var(--line))}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--c,var(--line))}
+.tile .em{font-size:30px}.tile b{display:block;font-size:18px;line-height:1.2;margin:4px 0 2px}.tile small{color:var(--mut);font-size:14px}.tile .st{display:block;margin-top:6px;letter-spacing:2px}
+.fam{border-radius:26px;background:var(--cl);padding:10px 12px 14px;margin-bottom:14px}.fam h3{margin:4px 6px 10px;color:var(--c);font-size:22px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:16px;padding:11px 18px;cursor:pointer;color:#fff;background:var(--c,var(--pur));box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}.btn.gh{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.go{background:var(--grn)}.btn:focus-visible,.tile:focus-visible,.chip:focus-visible,input:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.top b{font-size:19px;color:var(--c)}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .3s}
+.card{background:var(--card);border:3px solid var(--c,var(--line));border-radius:24px;padding:18px;margin-bottom:14px}
+.qn{color:var(--mut);font-size:15px}.q{font-size:24px;line-height:1.45;margin:6px 0 14px}.src{background:var(--cl);border-radius:14px;padding:10px 14px;margin-top:8px;font-size:22px}
+.blank{display:inline-block;width:120px;border-bottom:4px solid var(--c);margin:0 4px}
+input{font:inherit;font-size:22px;width:100%;padding:12px 14px;border-radius:16px;border:3px solid var(--c);background:var(--card);color:var(--ink);margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.opts .btn{font-size:21px;padding:14px;background:var(--cl);color:var(--ink);border:3px solid var(--c);box-shadow:0 4px 0 var(--c)}
+.opts .btn.right{background:var(--grn);color:#fff}.opts .btn.wrong{background:var(--red);color:#fff}
+.slot,.bank{display:flex;flex-wrap:wrap;gap:8px;border-radius:16px;padding:10px;min-height:58px}.slot{border:3px dashed var(--c);margin-bottom:10px;background:var(--cl)}.bank{margin-bottom:12px}
+.ph{color:var(--mut);align-self:center}.chip{font:inherit;font-size:20px;font-weight:600;border:2px solid var(--c);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 13px;cursor:pointer;box-shadow:0 3px 0 var(--c)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.fb{border-radius:16px;padding:12px 14px;margin:6px 0 12px;font-size:19px}.fb.ok{background:var(--grnL)}.fb.no{background:var(--redL)}.hint{font-size:16px;margin-top:6px;color:var(--mut)}
+.end{text-align:center}.end .big{font-size:56px;margin:4px 0}.end .sc{font-size:26px;font-weight:700;margin-bottom:12px}.end .row{justify-content:center}
+.ban{background:var(--c);color:#fff;border-radius:24px;padding:16px 20px;margin-bottom:12px}.ban h1{margin:0;font-size:32px}
+.fr{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;margin:6px 0}.fr i{font-style:normal;font-weight:700;text-align:center;border-radius:12px;color:#fff;padding:6px 0}.fr span{background:var(--cl);border-radius:12px;padding:8px 12px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.ex div{background:var(--cl);border-radius:14px;padding:10px 12px;line-height:1.5}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:center}th{background:var(--c);color:#fff;padding:8px;font-size:15px}td{padding:8px;border-bottom:2px solid var(--line)}tr.ir td{background:var(--orgL)}
+.cover .ans{filter:blur(7px);cursor:pointer}.cover .ans.rev{filter:none}
+.foot{text-align:center;margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),A=$('#app');
+const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let prog=st.get('tfl')||{};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const star=p=>p>=90?3:p>=70?2:p>=40?1:0,norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+const PRAISE=['Great job!','Super!','Perfect!','You got it!','Awesome!','Brilliant!'];
+const VS="play,plays,playing,played,played,football;walk,walks,walking,walked,walked,to the park;watch,watches,watching,watched,watched,TV;study,studies,studying,studied,studied,English;cook,cooks,cooking,cooked,cooked,rice;clean,cleans,cleaning,cleaned,cleaned,the room;help,helps,helping,helped,helped,Mom;work,works,working,worked,worked,in the garden;dance,dances,dancing,danced,danced,in the hall;read,reads,reading,read,read,a book;write,writes,writing,wrote,written,a letter;run,runs,running,ran,run,in the park;swim,swims,swimming,swam,swum,in the pool;sing,sings,singing,sang,sung,a song;draw,draws,drawing,drew,drawn,a picture;eat,eats,eating,ate,eaten,an apple;go,goes,going,went,gone,to school;see,sees,seeing,saw,seen,a bird;drink,drinks,drinking,drank,drunk,milk;take,takes,taking,took,taken,a photo;make,makes,making,made,made,a cake;buy,buys,buying,bought,bought,a toy";
+const V=VS.split(';').map(r=>{const a=r.split(',');return{b:a[0],s:a[1],g:a[2],p:a[3],pp:a[4],o:a[5],irr:!a[3].endsWith('ed')}});
+const SUB=['I','She','They','He','We','Mina','The boys','You','Sam','My sister'],SG=['She','He','Mina','Sam','My sister'],PR=['I','Mina','Sam'];
+const T=[
+["Simple Present","p","Habits, routines and facts: things that happen again and again.","every day, always, usually","verb (add -s / -es for he, she, it)","do / does + not + base verb","Do / Does + subject + base verb?","every day"],
+["Present Continuous","p","Actions that are happening right now.","now, at the moment","am / is / are + verb-ing","am / is / are + not + verb-ing","Am / Is / Are + subject + verb-ing?","now"],
+["Present Perfect","p","Finished actions with no exact time, connected to now.","already, just, today, this week","has / have + 3rd form","has / have + not + 3rd form","Has / Have + subject + 3rd form?","today"],
+["Present Perfect Continuous","p","Actions that started in the past and are still going on.","for, since, all day","has / have + been + verb-ing","has / have + not + been + verb-ing","Has / Have + subject + been + verb-ing?","for two hours"],
+["Simple Past","a","Actions that started and finished in the past.","yesterday, last week, ago","past form (2nd form)","did + not + base verb","Did + subject + base verb?","yesterday"],
+["Past Continuous","a","Actions that were in progress at a moment in the past.","at 5 o’clock yesterday, while","was / were + verb-ing","was / were + not + verb-ing","Was / Were + subject + verb-ing?","at 5 o’clock yesterday"],
+["Past Perfect","a","The action that happened FIRST when two things happened in the past.","before, after, by the time","had + 3rd form","had + not + 3rd form","Had + subject + 3rd form?","before lunch"],
+["Past Perfect Continuous","a","Actions that were going on for some time before another moment in the past.","for, since, before","had + been + verb-ing","had + not + been + verb-ing","Had + subject + been + verb-ing?","for two hours before lunch"],
+["Simple Future","f","Actions that will happen later.","tomorrow, next week, soon","will + base verb","will + not + base verb","Will + subject + base verb?","tomorrow"],
+["Future Continuous","f","Actions that will be in progress at a moment in the future.","at 5 o’clock tomorrow","will be + verb-ing","will + not + be + verb-ing","Will + subject + be + verb-ing?","at 5 o’clock tomorrow"],
+["Future Perfect","f","Actions that will be finished before a time in the future.","by Friday, by next week","will have + 3rd form","will + not + have + 3rd form","Will + subject + have + 3rd form?","by Friday"],
+["Future Perfect Continuous","f","Actions that will have been going on for a period by a future time.","for ... by ...","will have been + verb-ing","will + not + have been + verb-ing","Will + subject + have been + verb-ing?","for two hours by evening"]];
+function F(t,S,v){const sg=SG.includes(S),be=S=='I'?'am':sg?'is':'are',bw=(S=='I'||sg)?'was':'were',hv=sg?'has':'have',dv=sg?'does':'do',b=v.b,g=v.g,p=v.p,pp=v.pp;
+return [[sg?v.s:b,dv+' not '+b,dv,b],[be+' '+g,be+' not '+g,be,g],[hv+' '+pp,hv+' not '+pp,hv,pp],[hv+' been '+g,hv+' not been '+g,hv,'been '+g],[p,'did not '+b,'did',b],[bw+' '+g,bw+' not '+g,bw,g],['had '+pp,'had not '+pp,'had',pp],['had been '+g,'had not been '+g,'had','been '+g],['will '+b,'will not '+b,'will',b],['will be '+g,'will not be '+g,'will','be '+g],['will have '+pp,'will not have '+pp,'will','have '+pp],['will have been '+g,'will not have been '+g,'will','have been '+g]][t]}
+const tail=(t,v)=>v.o+' '+T[t][7],low=S=>PR.includes(S)?S:S[0].toLowerCase()+S.slice(1),cap=s=>s[0].toUpperCase()+s.slice(1);
+const sPos=(t,S,v)=>`${S} ${F(t,S,v)[0]} ${tail(t,v)}.`,sNeg=(t,S,v)=>`${S} ${F(t,S,v)[1]} ${tail(t,v)}.`,sQ=(t,S,v)=>{const f=F(t,S,v);return `${cap(f[2])} ${low(S)} ${f[3]} ${tail(t,v)}?`};
+function pick(t,n){const pool=[1,3,5,7,9,11].includes(t)?V.slice(0,15):V,vs=sh(pool),ss=sh(SUB);return Array.from({length:n},(_,i)=>[ss[i],vs[i]])}
+const save=(k,p)=>{prog[k]=Math.max(prog[k]||0,p);st.set('tfl',prog)};
+
+function quiz(gen,m){
+ let qs=gen(),i=0,sc=0;
+ const show=()=>{
+  if(i>=qs.length)return end();
+  const q=qs[i];
+  A.innerHTML=`<div class="wrap ${m.cls}"><div class="top"><button class="btn gh" id="bk">← Back</button><b>${m.title}</b><span class="pill">⭐ ${sc}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><div class="card"><div class="qn">Question ${i+1} of ${qs.length}</div><div class="q">${q.q}</div><div id="w"></div><div id="fb"></div></div></div>`;
+  $('#bk').onclick=m.back;
+  const fin=ok=>{if(ok)sc++;$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'🎉 '+PRAISE[Math.floor(Math.random()*6)]:'Not quite. The answer is <b>'+q.a[0]+'</b>'}${!ok&&q.hint?'<div class="hint">'+q.hint+'</div>':''}</div><button class="btn go" id="nx">${i+1<qs.length?'Next →':'See my score'}</button>`;$('#nx').onclick=()=>{i++;show()};$('#nx').focus()};
+  if(q.k=='mc'){
+   $('#w').innerHTML=`<div class="opts">${q.o.map(o=>`<button class="btn">${o}</button>`).join('')}</div>`;
+   document.querySelectorAll('.opts .btn').forEach(b=>b.onclick=()=>{const ok=b.textContent==q.a[0];document.querySelectorAll('.opts .btn').forEach(x=>{x.disabled=true;if(x.textContent==q.a[0])x.classList.add('right')});if(!ok)b.classList.add('wrong');fin(ok)});
+  }else if(q.k=='type'){
+   $('#w').innerHTML=`<input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer"><button class="btn go" id="ck">Check ✓</button>`;
+   const ck=()=>{const v=norm($('#in').value);if(!v)return;$('#in').disabled=true;$('#ck').remove();fin(q.a.map(norm).includes(v))};
+   $('#ck').onclick=ck;$('#in').onkeydown=e=>{if(e.key==='Enter')ck()};$('#in').focus();
+  }else{
+   let bank=sh(q.a[0].split(' ')).map((w,n)=>({w,n})),ans=[];
+   if(bank.map(b=>b.w).join(' ')==q.a[0])bank.reverse();
+   const draw=()=>{
+    $('#w').innerHTML=`<div class="slot">${ans.map(b=>`<button class="chip" data-a="${b.n}">${b.w}</button>`).join('')||'<span class="ph">Tap the words in the right order</span>'}</div><div class="bank">${bank.map(b=>`<button class="chip" data-b="${b.n}">${b.w}</button>`).join('')}</div><div class="row"><button class="btn gh" id="cl">Clear</button><button class="btn go" id="ck">Check ✓</button></div>`;
+    document.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{const n=+e.dataset.b;ans.push(bank.find(b=>b.n===n));bank=bank.filter(b=>b.n!==n);draw()});
+    document.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const n=+e.dataset.a;bank.push(ans.find(b=>b.n===n));ans=ans.filter(b=>b.n!==n);draw()});
+    $('#cl').onclick=()=>{bank=bank.concat(ans);ans=[];draw()};
+    $('#ck').onclick=()=>{if(!ans.length)return;const ok=ans.map(b=>b.w).join(' ')===q.a[0];$('#w').querySelectorAll('button').forEach(b=>b.disabled=true);fin(ok)};
+   };draw();
+  }
+ };
+ const end=()=>{
+  const pct=Math.round(sc/qs.length*100),s=star(pct);save(m.key,pct);
+  A.innerHTML=`<div class="wrap ${m.cls}"><div class="card end"><div class="big">${s?'⭐'.repeat(s):'💪'}</div><div class="sc">${sc} out of ${qs.length} correct</div><p>${s==3?'Champion! You really know this.':s==2?'Very good! One more try for three stars.':'Good effort! Practise again and you will improve.'}</p><div class="row"><button class="btn" id="ag">Try again</button><button class="btn gh" id="bk">Back</button></div></div></div>`;
+  $('#ag').onclick=()=>quiz(gen,m);$('#bk').onclick=m.back;
+ };
+ show();
+}
+
+const VW=['jump','eat','run','write','swim','read','play','sing','kick','climb'],NW=['table','book','happy','blue','teacher','window','apple','garden','small','dog'];
+const REG=[['walk','walked'],['play','played'],['help','helped'],['dance','danced'],['like','liked'],['smile','smiled'],['study','studied'],['carry','carried'],['try','tried'],['stop','stopped'],['plan','planned'],['clean','cleaned'],['hug','hugged'],['jump','jumped']];
+const rule=b=>/[^aeiou]y$/.test(b)?'Consonant + y: change <b>y</b> to <b>i</b> and add <b>-ed</b>.':/e$/.test(b)?'The verb ends in e: add just <b>-d</b>.':['stop','plan','hug'].includes(b)?'Short verb: <b>double</b> the last letter, then add <b>-ed</b>.':'Add <b>-ed</b>.';
+const GENS={
+ v1:()=>sh(VW).slice(0,6).map(w=>({k:'mc',q:'Which word is an action word (a <b>verb</b>)?',o:sh([w,...sh(NW).slice(0,2)]),a:[w],hint:'A verb tells what someone <b>does</b>.'})).concat(sh([['I walk to school.','Present'],['I walked to school.','Past'],['She ate an apple.','Past'],['She eats an apple.','Present'],['We played football.','Past'],['They run every day.','Present']]).slice(0,4).map(([s,a])=>({k:'mc',q:`Is this sentence <b>Present</b> or <b>Past</b>?<div class="src">${s}</div>`,o:['Present','Past'],a:[a],hint:'Past actions already happened. Look for -ed or a special form like ate or went.'}))),
+ reg:()=>sh(REG).slice(0,10).map(([b,p])=>({k:'type',q:`Yesterday, I <span class="blank"></span> (${b}).`,a:[`${p}`,`I ${p}`],hint:rule(b)})),
+ irr:()=>{const I=sh(V.filter(v=>v.irr)).slice(0,10);return I.slice(0,6).map(v=>({k:'type',q:`Yesterday, I <span class="blank"></span> (${v.b}).`,a:[v.p],hint:`The past form of <b>${v.b}</b> is <b>${v.p}</b>.`})).concat(I.slice(6).map(v=>({k:'type',q:`She has <span class="blank"></span> (${v.b}).`,a:[v.pp],hint:`The 3rd form of <b>${v.b}</b> is <b>${v.pp}</b>.`})))}
+};
+const META={v1:['🏃','1. What is a verb?','Find the action words','Verbs'],reg:['📘','2. Regular past forms','Add -ed the right way','Regular past'],irr:['🎯','3. Irregular verbs','went, ate, saw, gone...','Irregular verbs']};
+const runStart=k=>quiz(GENS[k],{key:k,title:META[k][3],cls:'c-v',back:home});
+function tq(t,m){
+ const [name,fam,,,fp,fn,fq]=T[t];
+ const gen=m=='p'?()=>pick(t,6).map(([S,v])=>({k:'type',q:`${S} <span class="blank"></span> (${v.b}) ${tail(t,v)}.`,a:[F(t,S,v)[0]],hint:`Pattern: <b>${fp}</b>`}))
+ :m=='n'?()=>pick(t,5).map(([S,v])=>({k:'build',q:`Make this sentence <b>negative</b>:<div class="src">${sPos(t,S,v)}</div>`,a:[sNeg(t,S,v)],hint:`Pattern: <b>${fn}</b>`}))
+ :()=>pick(t,5).map(([S,v])=>({k:'build',q:`Make this sentence a <b>question</b>:<div class="src">${sPos(t,S,v)}</div>`,a:[sQ(t,S,v)],hint:`Pattern: <b>${fq}</b>`}));
+ quiz(gen,{key:'t'+t+m,title:name+(m=='p'?': positive':m=='n'?': negative':': questions'),cls:'c-'+fam,back:()=>tense(t)});
+}
+function tense(t){
+ const [name,fam,when,clue,fp,fn,fq]=T[t],ex=[['She',V[0]],['They',V[10]]].map(([S,v])=>{const f=F(t,S,v),tl=tail(t,v);return `<div>➕ ${S} <b>${f[0]}</b> ${tl}.<br>➖ ${S} <b>${f[1]}</b> ${tl}.<br>❓ <b>${cap(f[2])}</b> ${low(S)} <b>${f[3]}</b> ${tl}?</div>`}).join('');
+ const bt=(m,e,l)=>`<button class="tile" data-m="${m}"><span class="em">${e}</span><b>${l}</b><small>6 questions</small><span class="st">${'⭐'.repeat(star(prog['t'+t+m]||0))||'☆☆☆'}</span></button>`;
+ A.innerHTML=`<div class="wrap c-${fam}"><div class="top"><button class="btn gh" id="bk">← All tenses</button><button class="btn gh" id="ch">📋 Verb chart</button></div><div class="ban"><div>Tense ${t+1} of 12</div><h1>${name}</h1></div>
+ <div class="card"><b>When do we use it?</b> ${when}<br><b>Clue words:</b> <i>${clue}</i>
+ <div class="fr"><i style="background:var(--c)">+</i><span>${fp}</span></div><div class="fr"><i style="background:var(--c)">−</i><span>${fn}</span></div><div class="fr"><i style="background:var(--c)">?</i><span>${fq}</span></div></div>
+ <div class="card"><b>Examples</b><div class="ex" style="margin-top:8px">${ex}</div></div>
+ <h2>Practise</h2><div class="grid">${bt('p','➕','Positive sentences')}${bt('n','➖','Negative sentences')}${bt('q','❓','Questions')}</div></div>`;
+ $('#bk').onclick=home;$('#ch').onclick=()=>chart(()=>tense(t));
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>tq(t,b.dataset.m));
+}
+function chart(back){
+ const rows=V.slice().sort((a,b)=>a.irr-b.irr||a.b.localeCompare(b.b)).map(v=>`<tr class="${v.irr?'ir':''}"><td><b>${v.b}</b></td><td>${v.s}</td><td>${v.g}</td><td class="ans"><b>${v.p}</b></td><td class="ans"><b>${v.pp}</b></td></tr>`).join('');
+ A.innerHTML=`<div class="wrap c-v"><div class="top"><button class="btn gh" id="bk">← Back</button><b>📋 Verb Forms Chart</b><span></span></div><div class="card"><p style="margin-top:0">Orange rows are <b>irregular</b> verbs: they do not end in -ed, so learn them by heart.</p><label><input type="checkbox" id="cv" style="width:auto;margin:0 8px 0 0;vertical-align:middle"> Cover the past forms to test yourself (tap a cell to see it)</label><div class="tw" style="margin-top:12px"><table id="ct"><tr><th>Base verb</th><th>he / she (-s)</th><th>-ing form</th><th>Past (2nd form)</th><th>3rd form</th></tr>${rows}</table></div></div></div>`;
+ $('#bk').onclick=back;
+ $('#cv').onchange=e=>{$('#ct').classList.toggle('cover',e.target.checked);document.querySelectorAll('.ans').forEach(c=>c.classList.remove('rev'))};
+ document.querySelectorAll('.ans').forEach(c=>c.onclick=()=>c.classList.add('rev'));
+}
+function home(){
+ const tot=Object.values(prog).reduce((n,p)=>n+star(p),0);
+ const fams=[['p','Present','☀️',0],['a','Past','⏪',4],['f','Future','🚀',8]].map(([f,l,e,s])=>`<div class="fam c-${f}"><h3>${e} ${l}</h3><div class="grid">${T.slice(s,s+4).map((x,j)=>{const t=s+j,n=['p','n','q'].filter(m=>(prog['t'+t+m]||0)>=70).length;return `<button class="tile c-${f}" data-t="${t}"><b>${t+1}. ${x[0]}</b><small>${x[2].split(':')[0].split('.')[0]}</small><span class="st">${'⭐'.repeat(n)+'☆'.repeat(3-n)}</span></button>`}).join('')}</div></div>`).join('');
+ A.innerHTML=`<div class="wrap"><div class="hero"><h1>Tenses Fun Lab 🌈</h1><p>Learn verbs, past forms and all 12 tenses. Practise, earn stars and become a tenses champion!</p><span class="pill">🏆 ${tot} stars earned</span></div>
+ <h2>🚀 Start here</h2><div class="grid">${Object.keys(META).map(k=>`<button class="tile c-v" data-s="${k}"><span class="em">${META[k][0]}</span><b>${META[k][1]}</b><small>${META[k][2]}</small><span class="st">${'⭐'.repeat(star(prog[k]||0))||'☆☆☆'}</span></button>`).join('')}<button class="tile c-v" id="chb"><span class="em">📋</span><b>Verb Forms Chart</b><small>Look up any verb</small></button></div>
+ <h2>🕒 The 12 tenses</h2>${fams}<div class="foot"><button class="btn gh" id="rs">Reset my stars</button></div></div>`;
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>runStart(b.dataset.s));
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tense(+b.dataset.t));
+ $('#chb').onclick=()=>chart(home);
+ $('#rs').onclick=()=>{prog={};st.set('tfl',prog);home()};
+}
+home();
+</script>
+</body>
+</html>
